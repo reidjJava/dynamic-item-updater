@@ -1,5 +1,6 @@
 package me.reidj.dynamicitemupdater
 
+import me.reidj.dynamicitemupdater.command.impl.ConfigReloadCommand
 import me.reidj.dynamicitemupdater.command.impl.GiveItemCommand
 import me.reidj.dynamicitemupdater.listener.PlayerConnectionHandler
 import me.reidj.dynamicitemupdater.manager.ItemManager
@@ -20,13 +21,15 @@ class App : JavaPlugin() {
         createConfig()
 
         itemManager = ItemManager()
+        itemManager.loadItem()
 
         HikariAPI.events(
             PlayerConnectionHandler()
         )
 
         listOf(
-            GiveItemCommand()
+            GiveItemCommand(),
+            ConfigReloadCommand()
         ).forEach { it.regCommand() }
     }
 

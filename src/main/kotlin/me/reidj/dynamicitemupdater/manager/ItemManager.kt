@@ -3,7 +3,6 @@ package me.reidj.dynamicitemupdater.manager
 import me.reidj.dynamicitemupdater.app
 import me.reidj.hikari.HikariAPI.Companion.nbt
 import me.reidj.hikari.item.Item
-import org.bukkit.craftbukkit.v1_6_R3.inventory.CraftItemStack
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 
@@ -11,7 +10,7 @@ class ItemManager {
 
     val itemMap = mutableMapOf<String, ItemStack>()
 
-    init {
+    fun loadItem() {
         val configurationSection = app.config.getConfigurationSection("items.")
         configurationSection.getKeys(false).forEach { key ->
             itemMap[key] = Item {
