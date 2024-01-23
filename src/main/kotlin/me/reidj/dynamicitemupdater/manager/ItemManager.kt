@@ -9,7 +9,7 @@ import org.bukkit.inventory.ItemStack
 
 class ItemManager {
 
-    private val itemMap = mutableMapOf<String, ItemStack>()
+    val itemMap = mutableMapOf<String, ItemStack>()
 
     init {
         val configurationSection = app.config.getConfigurationSection("items.")
