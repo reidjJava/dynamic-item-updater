@@ -1,0 +1,11 @@
+items:
+  test:
+    id: 279
+    name: "Тест"
+    amount: 1
+    lore:
+      - "Строчка 1"
+      - "Строчка 2"
+    enchantments:
+      - "DAMAGE_ALL:5"
+      - "DURABILITY:1"
