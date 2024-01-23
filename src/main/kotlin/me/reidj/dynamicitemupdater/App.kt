@@ -1,8 +1,8 @@
 package me.reidj.dynamicitemupdater
 
-import me.reidj.dynamicitemupdater.command.impl.CheckNbtCommand
 import me.reidj.dynamicitemupdater.command.impl.ConfigReloadCommand
 import me.reidj.dynamicitemupdater.command.impl.GiveItemCommand
+import me.reidj.dynamicitemupdater.command.impl.ItemAddConfigCommand
 import me.reidj.dynamicitemupdater.listener.PlayerConnectionHandler
 import me.reidj.dynamicitemupdater.listener.PlayerOpenInventoryHandler
 import me.reidj.dynamicitemupdater.listener.PlayerPickupHandler
@@ -35,7 +35,7 @@ class App : JavaPlugin() {
         listOf(
             GiveItemCommand(),
             ConfigReloadCommand(),
-            CheckNbtCommand()
+            ItemAddConfigCommand()
         ).forEach { it.regCommand() }
     }
 
