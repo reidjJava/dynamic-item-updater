@@ -1,8 +1,11 @@
 package me.reidj.dynamicitemupdater
 
+import me.reidj.dynamicitemupdater.command.impl.CheckNbtCommand
 import me.reidj.dynamicitemupdater.command.impl.ConfigReloadCommand
 import me.reidj.dynamicitemupdater.command.impl.GiveItemCommand
 import me.reidj.dynamicitemupdater.listener.PlayerConnectionHandler
+import me.reidj.dynamicitemupdater.listener.PlayerOpenInventoryHandler
+import me.reidj.dynamicitemupdater.listener.PlayerPickupHandler
 import me.reidj.dynamicitemupdater.manager.ItemManager
 import me.reidj.hikari.HikariAPI
 import me.reidj.hikari.plugin
@@ -24,12 +27,15 @@ class App : JavaPlugin() {
         itemManager.loadItem()
 
         HikariAPI.events(
-            PlayerConnectionHandler()
+            PlayerConnectionHandler(),
+            PlayerPickupHandler(),
+            PlayerOpenInventoryHandler()
         )
 
         listOf(
             GiveItemCommand(),
-            ConfigReloadCommand()
+            ConfigReloadCommand(),
+            CheckNbtCommand()
         ).forEach { it.regCommand() }
     }
 

@@ -5,6 +5,7 @@ import me.reidj.dynamicitemupdater.command.ICommand
 import me.reidj.hikari.HikariAPI
 import me.reidj.hikari.command.CommandExecutor
 import me.reidj.hikari.command.CommandManager
+import org.bukkit.craftbukkit.v1_6_R3.inventory.CraftItemStack
 import org.bukkit.entity.Player
 
 class GiveItemCommand : ICommand {
@@ -18,6 +19,8 @@ class GiveItemCommand : ICommand {
                 val itemStack = app.itemManager.itemMap[args[0]] ?: return HikariAPI.error("Предмет не найден!")
 
                 player.inventory.addItem(itemStack)
+
+                println(CraftItemStack.asNMSCopy(itemStack).tag)
 
                 return HikariAPI.fine("Успешно!")
             }
